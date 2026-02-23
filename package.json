@@ -1,0 +1,171 @@
+{
+  "name": "clarifyai",
+  "displayName": "ClarifyAI — Adaptive Code Explainer",
+  "description": "Explain any code in plain language using AI. Select code, choose your level (beginner/intermediate/expert), and get clear explanations with follow-up conversation.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Joial Danyal",
+    "url": "https://github.com/joialdanyal"
+  },
+  "publisher": "joialdanyal",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/joialdanyal/clarifyai-vscode"
+  },
+  "homepage": "https://github.com/joialdanyal/clarifyai-vscode#readme",
+  "bugs": {
+    "url": "https://github.com/joialdanyal/clarifyai-vscode/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Education",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "code-explanation",
+    "llm",
+    "openai",
+    "anthropic",
+    "beginner",
+    "learning",
+    "documentation"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "clarifyai.explainCode",
+        "title": "ClarifyAI: Explain Selected Code"
+      },
+      {
+        "command": "clarifyai.explainCodeBeginner",
+        "title": "ClarifyAI: Explain — Beginner"
+      },
+      {
+        "command": "clarifyai.explainCodeIntermediate",
+        "title": "ClarifyAI: Explain — Intermediate"
+      },
+      {
+        "command": "clarifyai.explainCodeExpert",
+        "title": "ClarifyAI: Explain — Expert"
+      },
+      {
+        "command": "clarifyai.clearConversation",
+        "title": "ClarifyAI: Clear Conversation"
+      },
+      {
+        "command": "clarifyai.setApiKey",
+        "title": "ClarifyAI: Set API Key"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "clarifyai.explainCode",
+        "key": "ctrl+shift+e",
+        "mac": "cmd+shift+e",
+        "when": "editorHasSelection"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "clarifyai.explainCode",
+          "when": "editorHasSelection",
+          "group": "1_clarifyai"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "ClarifyAI",
+      "properties": {
+        "clarifyai.provider": {
+          "type": "string",
+          "enum": [
+            "anthropic",
+            "openai"
+          ],
+          "default": "anthropic",
+          "description": "LLM provider to use for code explanations.",
+          "order": 1
+        },
+        "clarifyai.model": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Model name to use. Leave empty for the provider's default (`claude-sonnet-4-20250514` for Anthropic, `gpt-4o-mini` for OpenAI).",
+          "order": 2
+        },
+        "clarifyai.defaultLevel": {
+          "type": "string",
+          "enum": [
+            "beginner",
+            "intermediate",
+            "expert"
+          ],
+          "default": "intermediate",
+          "description": "Default explanation complexity level.",
+          "enumDescriptions": [
+            "Plain English, no jargon — like explaining to a non-programmer",
+            "Conceptual with some terminology — for someone learning to code",
+            "Technical and precise — for experienced developers reviewing unfamiliar code"
+          ],
+          "order": 3
+        },
+        "clarifyai.maxTokens": {
+          "type": "integer",
+          "default": 1500,
+          "minimum": 200,
+          "maximum": 4000,
+          "description": "Maximum tokens in the LLM response. Higher values allow longer explanations.",
+          "order": 4
+        },
+        "clarifyai.temperature": {
+          "type": "number",
+          "default": 0.3,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "LLM temperature. Lower = more deterministic, higher = more creative.",
+          "order": 5
+        },
+        "clarifyai.maxConversationTurns": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 2,
+          "maximum": 30,
+          "description": "Maximum follow-up turns to retain in conversation context before auto-trimming.",
+          "order": 6
+        },
+        "clarifyai.showTokenCount": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show approximate token count in the panel for cost awareness.",
+          "order": 7
+        },
+        "clarifyai.codeContextLines": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 20,
+          "description": "Extra lines above/below selection to include as context for the LLM (not shown to user).",
+          "order": 8
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.7.1",
+    "typescript": "^5.3.3"
+  }
+}
