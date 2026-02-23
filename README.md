@@ -1,7 +1,4 @@
 # ClarifyAI — Adaptive Code Explainer for VS Code
-
-**Created by [Joial Danyal](https://github.com/joialdanyal)**
-
 ClarifyAI explains code in plain language using AI. Select a block of code, choose your level — beginner, intermediate, or expert — and get a clear explanation in a side panel. Then ask follow-up questions without losing context.
 
 No code is ever sent to the AI without your explicit action.
