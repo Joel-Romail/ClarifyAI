@@ -152,11 +152,6 @@ Code is only sent to the LLM API when the user explicitly selects code AND trigg
 
 API keys are stored in VS Code's SecretStorage, which is the platform's encrypted credential store — the same system used for GitHub tokens and other sensitive credentials. Keys never appear in settings.json, logs, or extension state.
 
-## Author
-
-**Joial Danyal** — Programming Engineer at EDI Riga's Robotics and Machine Perception Laboratory, with research in explainable AI, human-centered computing, and accessible technology.
-
-- GitHub: [github.com/joialdanyal](https://github.com/joialdanyal)
 
 ## License
 
